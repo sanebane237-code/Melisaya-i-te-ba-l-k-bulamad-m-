@@ -1,0 +1,58 @@
+import turtle
+import time
+
+# Ekran ayarları
+screen = turtle.Screen()
+screen.setup(width=600, height=600)
+screen.bgcolor("white")
+t = turtle.Turtle()
+t.speed(2)
+t.hideturtle()
+
+# 1. Aşama: Yazıyı Yazdır
+t.penup()
+t.goto(0, 0)
+t.color("deeppink")
+t.write("En İyi Kız Kardeş", align="center", font=("Arial", 30, "bold"))
+
+# 3 saniye bekle
+time.sleep(3)
+
+# 2. Aşama: Yazıyı sil ve Kalbe Dönüş
+t.clear()
+t.speed(3)
+t.pensize(5)
+t.color("red")
+
+def draw_heart():
+    t.penup()
+    t.goto(0, -150) # Kalbi ortalamak için alt noktadan başla
+    t.pendown()
+    t.begin_fill()
+    t.fillcolor("red")
+    
+    # Sol taraf
+    t.left(140)
+    t.forward(224)
+    for _ in range(200):
+        t.right(1)
+        t.forward(2)
+    
+    # Sağ taraf
+    t.left(120)
+    for _ in range(200):
+        t.right(1)
+        t.forward(2)
+    t.forward(224)
+    
+    t.end_fill()
+
+draw_heart()
+
+# Kalbin içine son bir yazı ekleyelim
+t.penup()
+t.goto(0, 50)
+t.color("white")
+t.write("❤", align="center", font=("Arial", 50, "normal"))
+
+turtle.done()
